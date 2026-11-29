@@ -18,17 +18,44 @@
 
         <div>
           <label for="full-name">Full Name</label>
-          <input type="text" id="full-name" name="fullName" autocomplete="name" />
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            autocomplete="name"
+            required
+            minlength="2"
+            maxlength="80"
+          />
         </div>
 
         <div>
           <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" autocomplete="email" />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            aria-describedby="email-hint"
+            required
+          />
+          <small id="email-hint">You'll receive a coupon for walmart.</small>
         </div>
 
         <div>
           <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel" />
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            autocomplete="tel"
+            pattern="[0-9]{10}"
+            aria-describedby="phone-hint"
+            aria-errormessage="Please enter a 10-digit phone number."
+            maxlength="10"
+            required
+          />
+          <small id="phone-hint">So we know who to notify if something goes wrong...</small>
         </div>
       </fieldset>
 
@@ -37,41 +64,66 @@
 
         <div>
           <label for="service">Select a Service</label>
-          <select id="service" name="service">
+          <select id="service" name="service" required>
             <option value="">Choose a service</option>
-            <option value="consultation">One-One (30 mins)</option>
-            <option value="setup">Pool Party (60 mins)</option>
-            <option value="review">Monster Mash Dance (45 mins)</option>
+            <option value="one-on-one">One-One (30 mins)</option>
+            <option value="pool-party">Pool Party (60 mins)</option>
+            <option value="monster-mash">Monster Mash Dance (45 mins)</option>
           </select>
         </div>
 
         <div>
           <label for="preferred-date">Preferred Date</label>
-          <input type="date" id="preferred-date" name="preferredDate" />
+          <input
+            type="date"
+            id="preferred-date"
+            name="preferredDate"
+            min="2026-11-29"
+            aria-errormessage="Select a date after today. We can't time travel yet."
+            required
+          />
         </div>
 
         <fieldset>
           <legend>Preferred Slot</legend>
 
           <div>
-            <input type="radio" id="time-morning" name="timeWindow" value="morning" />
+            <input
+              type="radio"
+              id="time-morning"
+              name="timeWindow"
+              value="sunrise"
+              required
+            />
             <label for="time-morning">Sunrise (9:00 AM – 12:00 PM)</label>
           </div>
 
           <div>
-            <input type="radio" id="time-afternoon" name="timeWindow" value="afternoon" />
+            <input
+              type="radio"
+              id="time-afternoon"
+              name="timeWindow"
+              value="sunset"
+            />
             <label for="time-afternoon">Sunset (1:00 PM – 5:00 PM)</label>
           </div>
         </fieldset>
 
         <div>
           <label for="notes">Additional Notes</label>
-          <textarea id="notes" name="notes" rows="4"></textarea>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="4"
+            maxlength="300"
+            aria-describedby="notes-hint"
+          ></textarea>
+          <small id="notes-hint">Optional. Max 300 characters (allergies, blood type, etc.).</small>
         </div>
       </fieldset>
 
       <div>
-        <input type="checkbox" id="terms" name="terms" />
+        <input type="checkbox" id="terms" name="terms" required />
         <label for="terms">I confirm the details above are accurate.</label>
       </div>
 
