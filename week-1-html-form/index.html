@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camp Vamp</title>
+</head>
+<body>
+  <header>
+    <h1>Book an Appointment</h1>
+    <p>Reserve your spot at Dracula's Home Town!</p>
+  </header>
+
+  <main>
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Your Details</legend>
+
+        <div>
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" name="fullName" autocomplete="name" />
+        </div>
+
+        <div>
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" autocomplete="email" />
+        </div>
+
+        <div>
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Appointment Preferences</legend>
+
+        <div>
+          <label for="service">Select a Service</label>
+          <select id="service" name="service">
+            <option value="">Choose a service</option>
+            <option value="consultation">One-One (30 mins)</option>
+            <option value="setup">Pool Party (60 mins)</option>
+            <option value="review">Monster Mash Dance (45 mins)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="preferred-date">Preferred Date</label>
+          <input type="date" id="preferred-date" name="preferredDate" />
+        </div>
+
+        <fieldset>
+          <legend>Preferred Slot</legend>
+
+          <div>
+            <input type="radio" id="time-morning" name="timeWindow" value="morning" />
+            <label for="time-morning">Sunrise (9:00 AM – 12:00 PM)</label>
+          </div>
+
+          <div>
+            <input type="radio" id="time-afternoon" name="timeWindow" value="afternoon" />
+            <label for="time-afternoon">Sunset (1:00 PM – 5:00 PM)</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" name="notes" rows="4"></textarea>
+        </div>
+      </fieldset>
+
+      <div>
+        <input type="checkbox" id="terms" name="terms" />
+        <label for="terms">I confirm the details above are accurate.</label>
+      </div>
+
+      <button type="submit">Request Booking</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>PSA: Please do not bring garlic, silver and especially a cross.</p>
+  </footer>
+</body>
+</html>
