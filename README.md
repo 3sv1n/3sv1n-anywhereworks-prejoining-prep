@@ -149,3 +149,10 @@ If CSS has many element selectors, they are processed according to the rules and
 
 
 And that's it! The end product is a styled webpage that we can interact with. 
+
+
+# Conclusion of Week 1
+
+
+1. A mini doc on how websites are displayed from URL to webpage
+2. A simple HTML form to explore accessibilty and semantics
