@@ -134,3 +134,25 @@ footer {
   color: #b8b0c4;
   font-size: 0.875rem;
 }
+
+@media (max-width: 600px) {
+  body {
+    padding: 1.25rem 0.75rem;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  main {
+    padding: 1.25rem;
+  }
+
+  fieldset {
+    padding: 1rem;
+  }
+
+  button[type="submit"] {
+    width: 100%;
+  }
+}
