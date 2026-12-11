@@ -156,3 +156,16 @@ And that's it! The end product is a styled webpage that we can interact with.
 
 1. A mini doc on how websites are displayed from URL to webpage
 2. A simple HTML form to explore accessibilty and semantics
+
+
+# Week 3 : JavaScript Basics (DOM, Events, Fetch, Modules)
+
+## What was built
+A minimal page in `week-3-js-fetch/` that fetches user data from a public API (`jsonplaceholder.typicode.com`) and renders it to the DOM.
+
+### Key concepts covered
+- **DOM**: Selecting elements (`getElementById`), creating nodes (`createElement`), updating text safely (`textContent`), and replacing children (`replaceChildren`).
+- **Events**: Listening for button clicks with `addEventListener('click', handleLoad)`.
+- **Fetch & `async/await`**: Making an asynchronous HTTP GET request, checking `response.ok`, parsing JSON, and handling loading/error states with `try / catch / finally`.
+- **ES Modules**: Splitting API logic (`api.js`) and UI logic (`main.js`) using `export` / `import` and `<script type="module">`.
+
