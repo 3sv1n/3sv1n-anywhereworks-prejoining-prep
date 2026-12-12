@@ -158,14 +158,23 @@ And that's it! The end product is a styled webpage that we can interact with.
 2. A simple HTML form to explore accessibilty and semantics
 
 
-# Week 3 : JavaScript Basics (DOM, Events, Fetch, Modules)
+# Week 3 : JavaScript & TypeScript (DOM, Events, Fetch, Modules, Types)
 
-## What was built
-A minimal page in `week-3-js-fetch/` that fetches user data from a public API (`jsonplaceholder.typicode.com`) and renders it to the DOM.
+## Part 1: JavaScript (`week-3-js-fetch/`)
+A minimal page that fetches user data from a public API (`jsonplaceholder.typicode.com`) and renders it to the DOM.
 
 ### Key concepts covered
 - **DOM**: Selecting elements (`getElementById`), creating nodes (`createElement`), updating text safely (`textContent`), and replacing children (`replaceChildren`).
 - **Events**: Listening for button clicks with `addEventListener('click', handleLoad)`.
 - **Fetch & `async/await`**: Making an asynchronous HTTP GET request, checking `response.ok`, parsing JSON, and handling loading/error states with `try / catch / finally`.
 - **ES Modules**: Splitting API logic (`api.js`) and UI logic (`main.js`) using `export` / `import` and `<script type="module">`.
+
+## Part 2: TypeScript (`week-3-ts-fetch/`)
+The same fetch page rebuilt with Vite's TypeScript setup in `strict` mode with no `any`.
+
+### Key concepts covered
+- **Interfaces**: `User` defines the shape of each API item (`id`, `name`, `email`).
+- **Discriminated Unions**: `RequestState` models `'idle' | 'loading' | 'success' | 'error'` states safely.
+- **Type Narrowing**: Uses `unknown` with a type guard (`isUser`) for API responses, `instanceof Error` in `catch`, and null checks on DOM queries.
+- **Run locally**: `cd week-3-ts-fetch && npm install && npm run dev` (build/typecheck: `npm run build`).
 
