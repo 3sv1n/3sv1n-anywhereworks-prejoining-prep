@@ -5,7 +5,6 @@ export interface User {
 }
 
 export type RequestState =
-  | { status: 'idle' }
   | { status: 'loading' }
   | { status: 'success'; users: User[] }
   | { status: 'error'; message: string };

@@ -1,69 +1,46 @@
 import { fetchUsers } from './api';
-import type { RequestState, User } from './types';
+import type { RequestState } from './types';
 
-const loadBtn = document.querySelector<HTMLButtonElement>('#load-btn');
-const statusEl = document.querySelector<HTMLParagraphElement>('#status');
-const userList = document.querySelector<HTMLUListElement>('#user-list');
+const loadBtn = document.getElementById('load-btn') as HTMLButtonElement;
+const statusEl = document.getElementById('status') as HTMLParagraphElement;
+const userList = document.getElementById('user-list') as HTMLUListElement;
 
-if (!loadBtn || !statusEl || !userList) {
-  throw new Error('Required DOM elements are missing');
-}
+function renderState(state: RequestState): void {
+  statusEl.className = '';
+  loadBtn.disabled = state.status === 'loading';
 
-const button = loadBtn;
-const status = statusEl;
-const list = userList;
+  if (state.status === 'loading') {
+    statusEl.textContent = 'Loading...';
+    userList.replaceChildren();
+    return;
+  }
 
-function renderUsers(users: User[]): void {
-  const items = users.map((user) => {
+  if (state.status === 'error') {
+    statusEl.className = 'error';
+    statusEl.textContent = state.message;
+    return;
+  }
+
+  const items = state.users.map((user) => {
     const li = document.createElement('li');
     li.textContent = `${user.name} — ${user.email}`;
     return li;
   });
 
-  list.replaceChildren(...items);
-}
-
-function render(state: RequestState): void {
-  status.className = '';
-
-  switch (state.status) {
-    case 'idle':
-      button.disabled = false;
-      status.textContent = '';
-      list.replaceChildren();
-      break;
-    case 'loading':
-      button.disabled = true;
-      status.textContent = 'Loading...';
-      list.replaceChildren();
-      break;
-    case 'success':
-      button.disabled = false;
-      renderUsers(state.users);
-      status.textContent = `Loaded ${state.users.length} users.`;
-      break;
-    case 'error':
-      button.disabled = false;
-      status.className = 'error';
-      status.textContent = state.message;
-      break;
-  }
+  userList.replaceChildren(...items);
+  statusEl.textContent = `Loaded ${state.users.length} users.`;
 }
 
 async function handleLoad(): Promise<void> {
-  render({ status: 'loading' });
+  renderState({ status: 'loading' });
 
   try {
     const users = await fetchUsers();
-    render({ status: 'success', users });
-  } catch (error: unknown) {
+    renderState({ status: 'success', users });
+  } catch (error) {
     const message = error instanceof Error ? error.message : 'Something went wrong';
-    render({ status: 'error', message });
+    renderState({ status: 'error', message });
   }
 }
 
-button.addEventListener('click', () => {
-  void handleLoad();
-});
-
-render({ status: 'idle' });
+loadBtn.addEventListener('click', handleLoad);

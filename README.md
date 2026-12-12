@@ -174,7 +174,7 @@ The same fetch page rebuilt with Vite's TypeScript setup in `strict` mode with n
 
 ### Key concepts covered
 - **Interfaces**: `User` defines the shape of each API item (`id`, `name`, `email`).
-- **Discriminated Unions**: `RequestState` models `'idle' | 'loading' | 'success' | 'error'` states safely.
+- **Discriminated Unions**: `RequestState` models `'loading' | 'success' | 'error'` states safely.
 - **Type Narrowing**: Uses `unknown` with a type guard (`isUser`) for API responses, `instanceof Error` in `catch`, and null checks on DOM queries.
 - **Run locally**: `cd week-3-ts-fetch && npm install && npm run dev` (build/typecheck: `npm run build`).
 
